@@ -1,5 +1,9 @@
 import { useState } from 'react'
 
+// Warranty API endpoint (the ApiEndpoint output of the aws/warranty-form stack).
+// Set at build time; vite.config.js fails production builds when it is missing.
+const WARRANTY_API_URL = import.meta.env.VITE_WARRANTY_API_URL
+
 // Template for form fields
 interface FormFields {
   name: string
@@ -30,14 +34,14 @@ export default function WarrantyForm() {
   
   // Handle the form submission.
   // Ensure the page doesn't reload once submission is attempted
-  // and post the form to formspree.io which will send an email
-  // to business owner with the form information
+  // and post the form to the warranty API, which emails the
+  // business owner the form information
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setStatus('submitting')
 
     try {
-      const response = await fetch('https://4tglagn5f9.execute-api.us-east-2.amazonaws.com/warranty', {
+      const response = await fetch(WARRANTY_API_URL, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
