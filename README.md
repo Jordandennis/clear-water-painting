@@ -34,6 +34,8 @@ The site is a static Vite build served from a private S3 bucket through CloudFro
 
 Pushes to `main` deploy via GitHub Actions using OIDC — no stored AWS keys. The workflow needs these repository **variables** (Settings → Secrets and variables → Actions → Variables): `AWS_DEPLOY_ROLE_ARN`, `SITE_BUCKET`, `CLOUDFRONT_DISTRIBUTION_ID` (all are outputs of the `clear-water-static-site` stack in us-east-1).
 
+The warranty form's endpoint is set at build time from `VITE_WARRANTY_API_URL`, so the API can move to a new URL without a code change. In CI it comes from the repository variable `WARRANTY_API_URL`, which is the `ApiEndpoint` output of the `clear-water-warranty-form` stack. For local builds, copy `.env.example` to `.env.local` and fill it in. `npm run build` fails if it is unset.
+
 ```
 aws/static-site/deploy-stack.sh            # create/update infra (us-east-1)
 aws/static-site/publish.sh <bucket> <id>   # manual deploy of ./dist
