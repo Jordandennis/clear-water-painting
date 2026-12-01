@@ -22,6 +22,10 @@ The frontend is being rebuilt as a React application before being redeployed. Th
 
 ---
 
+## Updating the notice bar
+
+The notice bar text, link and on/off switch are in `src/content/notice.ts`. Change `message`, add an optional `link: { label, href }`, or set `enabled: false` to hide the bar. Pushing to `main` deploys the change.
+
 ## Background
 
 ### Why migrate away from Wix?
